@@ -17,6 +17,8 @@ const labels = {
   footprint_px:"Search footprint (px)", minimum_pixels:"Minimum pixels", reference_area_mm2:"Known area (mm²)",
   magenta_floor:"Copper tone colour cue", cyan_floor:"Cyan contrast", threshold_margin:"Cue ambiguity",
   minimum_clearance_mm:"Minimum image margin (mm)", maximum_blue_trace_cue:"Maximum blue trace cue",
+  adopted_profile:"Adopted loading profile", maintenance_mouth:"Saved maintenance mouth",
+  witness_green_gap:"Actual witness green separation",
 };
 const palettes = {
   relief:"linear-gradient(90deg,#1a2632,#315856,#769071,#d2bd83,#fcf0ca)",
@@ -262,7 +264,11 @@ async function listSpots() {
 }
 function configureField(key, initial) {
   const label = make("label", itemLabel(key), "field");
-  const options = {descriptor:["blue_trace","copper_tone","shade"], model:["translation","rigid","affine"], palette:Object.keys(palettes)};
+  const options = {
+    descriptor:["blue_trace","copper_tone","shade"], model:["translation","rigid","affine"],
+    palette:Object.keys(palettes),
+    adopted_profile:["full","maintenance"], maintenance_mouth:["mouth_B","mouth_C"],
+  };
   const entry = options[key] ? make("select") : make("input");
   if (options[key]) entry.append(...options[key].map(value => option(value,value)));
   if (typeof initial === "number") {
@@ -299,7 +305,9 @@ function updateFields() {
     classify:{training:[{land:"blue_trace",points:[[36,58],[52,58],[52,74],[36,74]]},
                         {land:"copper_tone",points:[[253,58],[272,58],[272,74],[253,74]]}]},
     scale:{references:[{points:[[30,278],[62,278]],length_mm:.64}]},
-    "tray-ledger":{points:[[70,53],[406,224]]},
+    "tray-ledger":{points:[[70,53],[406,224]],adopted_profile:"maintenance",maintenance_mouth:"mouth_C",
+      witness_sites:{rear:[[167,87],[295,87]],front:[[167,109],[295,109]],
+                     mouth_B:[[167,169],[295,169]],mouth_C:[[167,193],[295,193]]}},
     "lid-receipt":{},
     "contact-row":{points:[[116,161],[355,161]],row:161},
     "paper-ledger":{points:[[286,67],[398,97]]},
@@ -352,7 +360,9 @@ function configureControlPatches(example) {
 
 const savedInput = {
   "lid-receipt": {source:"tray-ledger", parameter:"tray_finding", label:"Saved tray layout",
-    readout:guide => guide.worksheet_label + " · " + guide.all_observed_route_records.length + " routes"},
+    readout:guide => guide.worksheet_label + " · " + guide.adopted_profile
+      + (guide.maintenance_mouth ? " · " + guide.maintenance_mouth : "")
+      + " · " + guide.all_observed_route_records.length + " routes"},
   "paper-repeat": {source:"paper-ledger", parameter:"paper_finding", label:"Saved tray stock",
     readout:guide => guide.bounds_xyxy.join(", ")},
 };
@@ -462,7 +472,14 @@ function profileChart(item) {
 function reportData(target, report) {
   const result = [];
   if (report.legend) result.push(make("p",report.legend));
-  if (report.decision?.reason) result.push(make("p",report.decision.reason));
+  if (report.decision) {
+    const banner = make("p", report.decision.reason, "decision " + report.decision.status);
+    const summary = ["status:" + report.decision.status];
+    if (report.decision.selected_placement) summary.push("placement:" + report.decision.selected_placement);
+    if (report.decision.usable !== null && report.decision.usable !== undefined) summary.push("usable:" + report.decision.usable);
+    banner.textContent = summary.join(" · ") + " — " + report.decision.reason;
+    result.push(banner);
+  }
   if (report.profile) {
     const profile = profileChart(report.profile);
     if (profile) result.push(profile);

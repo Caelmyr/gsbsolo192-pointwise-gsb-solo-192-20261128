@@ -124,3 +124,9 @@ dialog label{display:block;margin:9px 0}
 #control-patches{margin:9px 0;display:grid;gap:7px}
 .control-patch-fields{display:grid;gap:5px;grid-template-columns:1fr;min-width:0}
 .control-patch-fields > :is(button,select,input){width:100%}
+
+.decision{padding:9px 11px;border-radius:4px;border:1px solid var(--line);font-weight:650}
+.decision.pass{background:#e3f0dc;border-color:#8fae7c;color:#33501f}
+.decision.excluded{background:#f4ddd7;border-color:#c98d7d;color:#7c3325}
+.decision.pending{background:#f6eccf;border-color:#d3b877;color:#6a531a}
+.decision.unbound{background:#e7e9e2;border-color:#b9bead;color:var(--soft)}

@@ -32,7 +32,7 @@ class Operation:
 
 TOOLS = OrderedDict([
     ("tray-ledger", Operation("Tray loading ledger", "Tray tests", 1, 1, "line", tray_receipt.loading_ledger,
-                              {"worksheet_label":"Tray layout"}, "selection", "original slots")),
+                              {"worksheet_label":"Tray layout","adopted_profile":"full","maintenance_mouth":"mouth_B"}, "selection", "original slots")),
     ("lid-receipt", Operation("Lid contact receipt", "Tray tests", 1, 1, "none", tray_receipt.lid_receipt,
                               {"witness_green_gap":60}, "selection", "original marks")),
     ("contact-row", Operation("Native lid contact row", "Tray tests", 1, 1, "line", tray_receipt.native_contact_row,
