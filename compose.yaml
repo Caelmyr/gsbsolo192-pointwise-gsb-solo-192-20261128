@@ -1,0 +1,15 @@
+name: trayfolio-195
+services:
+  workbench:
+    build: .
+    image: trayfolio-inspection:195
+    init: true
+    network_mode: bridge
+    ports:
+      - "127.0.0.1:${TRAYFOLIO_PORT:-8279}:8080"
+    environment:
+      TRAYFOLIO_DATA: /data
+    volumes:
+      - survey-evidence:/data
+volumes:
+  survey-evidence:
