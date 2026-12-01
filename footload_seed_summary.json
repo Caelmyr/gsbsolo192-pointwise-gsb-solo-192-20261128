@@ -1,0 +1,275 @@
+{
+  "data_root": "/workspace/data",
+  "survey": {
+    "id": "28ad83b0fbea4fa6ad5d4b410475b3ac",
+    "title": "GSB-192 · 四脚样品托盘载荷标牌与批次复核"
+  },
+  "captures": {
+    "base": {
+      "id": "3aa7475a5d1349bdb1ebaa813dae709c",
+      "name": "FB-00 底托原压纸 · A码20饱和 · B/C/D原缺",
+      "width": 96,
+      "height": 60,
+      "valid_fraction": 1.0
+    },
+    "base_conflict": {
+      "id": "d6a3cfffbd4946c1a7819b5d7a58cc84",
+      "name": "FB-01 底托对照图 · A饱和20 · D实拍码15 · B/C缺",
+      "width": 96,
+      "height": 60,
+      "valid_fraction": 1.0
+    },
+    "batch_1": {
+      "id": "6bea5f90e8af4eafab221bd09a47d7cc",
+      "name": "FB-10 试件回照一 · 码 A37 B27 C41 D51",
+      "width": 96,
+      "height": 60,
+      "valid_fraction": 1.0
+    },
+    "batch_2": {
+      "id": "23e96e7d3e504032841e86a4adaff317",
+      "name": "FB-11 试件回照二 · 码 A31 B21 C47 D57",
+      "width": 96,
+      "height": 60,
+      "valid_fraction": 1.0
+    },
+    "batch_1_covered": {
+      "id": "7363c8c128784396aa395850d6b86357",
+      "name": "FB-12 回照一自带罩版 · C/D被独立罩遮住",
+      "width": 96,
+      "height": 60,
+      "valid_fraction": 0.89965
+    },
+    "batch_4_offset": {
+      "id": "9ad58d97ffcf49688cd430dd1666c450",
+      "name": "FB-13 较轻偏位试件 · 码 A27 B17 C41 D51",
+      "width": 96,
+      "height": 60,
+      "valid_fraction": 1.0
+    }
+  },
+  "results": {
+    "card": {
+      "id": "9193b78a333542e4b07dffeab88f6cce",
+      "title": "Four-foot tray load card — signed constant label",
+      "card": {
+        "base_leg_cap_n": 3.0,
+        "base_share_max_n": {
+          "A": 3.0,
+          "B": 2.0,
+          "C": 2.0,
+          "D": 3.0
+        },
+        "base_weight_n": 8.0,
+        "binding_feet": [
+          "A",
+          "D"
+        ],
+        "coordinate_convention": "x=0 at the four-foot centre; left foot line x=-1 (image column 20); right foot line x=+1 (image column 76)",
+        "dense_grid_max_leg_n": 6.0,
+        "dense_grid_worst_case": {
+          "a_n": 3.0,
+          "foot": "A",
+          "w_n": 8.0,
+          "x": -0.5
+        },
+        "fixture_addition_per_left_foot_n": "W*(1-x)/4",
+        "fixture_addition_per_right_foot_n": "W*(1+x)/4",
+        "frontier_constant_n": 12.0,
+        "frontier_slack_n": 0.0,
+        "kind": "foot-load-card-v1",
+        "label_text": "MAX NET LOAD 8.0 N  ·  ALLOWED LATERAL x ∈ [-0.50, +0.50]  ·  PER-FOOT TOTAL CAP 6 N",
+        "lateral_half_width": 0.5,
+        "lateral_interval": "[-0.50, +0.50]",
+        "lateral_max_x": 0.5,
+        "lateral_min_x": -0.5,
+        "leg_headroom_n": {
+          "A": 3.0,
+          "B": 4.0,
+          "C": 4.0,
+          "D": 3.0
+        },
+        "max_net_load_n": 8.0,
+        "per_leg_total_cap_n": 6.0,
+        "safety_frontier": "W_max*(1+r) = 4*(6 - max possible base share)",
+        "tradeoff": "The signed point (8.0 N, r=0.50) lies exactly on the worst-case frontier W_max*(1+r)=12; at r=0 the same base evidence would allow 12 N but no lateral width, while at r=1 (the full foot-line span) the max load drops to 6 N. Choosing r=0.50 therefore keeps a useful 8.0 N rating and a continuous +/-0.50 lateral window without any unused frontier slack."
+      },
+      "base_family": {
+        "a_range_n": [
+          2.0,
+          3.0
+        ],
+        "base_weight_n": 8.0,
+        "evidence_a_intervals": [
+          {
+            "a_interval_n": [
+              2.0,
+              3.0
+            ],
+            "foot": "A",
+            "note": "saturated lower bound"
+          }
+        ],
+        "formula": "(f_A,f_B,f_C,f_D) = (a, W/2-a, W/2-a, a)",
+        "half_side_total_n": 4.0,
+        "joint_feasible": true,
+        "lp_per_leg_ranges_n": {
+          "A": [
+            2.0,
+            3.0
+          ],
+          "B": [
+            1.0,
+            2.0
+          ],
+          "C": [
+            1.0,
+            2.0
+          ],
+          "D": [
+            2.0,
+            3.0
+          ]
+        },
+        "samples": [
+          {
+            "a_n": 2.0,
+            "endpoint": "lower",
+            "forces_n": {
+              "A": 2.0,
+              "B": 2.0,
+              "C": 2.0,
+              "D": 2.0
+            }
+          },
+          {
+            "a_n": 2.5,
+            "endpoint": "mid",
+            "forces_n": {
+              "A": 2.5,
+              "B": 1.5,
+              "C": 1.5,
+              "D": 2.5
+            }
+          },
+          {
+            "a_n": 3.0,
+            "endpoint": "upper",
+            "forces_n": {
+              "A": 3.0,
+              "B": 1.0,
+              "C": 1.0,
+              "D": 3.0
+            }
+          }
+        ]
+      }
+    },
+    "conflict": {
+      "id": "589ff5f0b07f42c0817a2159f0e3f109",
+      "usable": false,
+      "reason": "The individual foot readings cannot be joined into any non-negative base distribution that sums to the weighed 8 N with both moment balances zero; the card is NOT signed."
+    },
+    "batch_1": {
+      "id": "2b83d4f35ffc4ae7a7577028997c8a8f",
+      "verdict": "confirmed",
+      "label": "confirmed — all compatible (W,x) inside the card",
+      "reason": "Every compatible (W,x) from the calibrated code ranges lies inside the card (W<= 8 N, |x|<= 0.5): W in [7.400,7.800] N, x in [0.333,0.405].",
+      "net_load": {
+        "center": 7.6,
+        "high": 7.8,
+        "low": 7.4
+      },
+      "lateral_x": {
+        "center": 0.36842,
+        "high": 0.40541,
+        "low": 0.33333
+      },
+      "k_interval": null
+    },
+    "batch_2": {
+      "id": "0ee853f7d0824b0faa0b5bd0b3006e9a",
+      "verdict": "retreat",
+      "label": "retreat — measurement excludes the card-allowed state",
+      "reason": "All compatible lateral positions x in [0.641,0.730] lie to the right of the card window x<=+0.5; the left-right force difference fixes x independently of the per-foot cap checks.",
+      "net_load": {
+        "center": 7.6,
+        "high": 7.8,
+        "low": 7.4
+      },
+      "lateral_x": {
+        "center": 0.68421,
+        "high": 0.72973,
+        "low": 0.64103
+      },
+      "k_interval": null
+    },
+    "batch_1_covered": {
+      "id": "b554aec8d6014244b518bea722be4ba4",
+      "verdict": "pending_supplement",
+      "label": "pending supplement — missing evidence leaves both outcomes possible",
+      "reason": "The left pair only constrains W*(1-x) = 2*((F_A+F_B) - 4 N) with k in [4.600,5.000] N; a card-allowed state exists ({'x': -0.5, 'w_n': 3.0667}) and an out-of-card state also exists ({'x': 0.5, 'w_n': 10.0}); the missing/covered points must be re-photographed.",
+      "net_load": null,
+      "lateral_x": null,
+      "k_interval": [
+        4.6,
+        5.0
+      ]
+    },
+    "batch_4_offset": {
+      "id": "f31ec63c64894905bdcb6f19943e4436",
+      "verdict": "retreat",
+      "label": "retreat — measurement excludes the card-allowed state",
+      "reason": "All compatible lateral positions x in [0.793,0.926] lie to the right of the card window x<=+0.5; the left-right force difference fixes x independently of the per-foot cap checks.",
+      "net_load": {
+        "center": 5.6,
+        "high": 5.8,
+        "low": 5.4
+      },
+      "lateral_x": {
+        "center": 0.85714,
+        "high": 0.92593,
+        "low": 0.7931
+      },
+      "k_interval": null
+    }
+  },
+  "reviews": [
+    {
+      "result_id": "9193b78a333542e4b07dffeab88f6cce",
+      "status": "verified",
+      "revision": 1,
+      "note": "签发恒定标牌：最大净载 8 N，连续横位 x∈[-0.5,0.5]（左线-1/右线+1）。底托可行分担族 (a,4-a,4-a,a), a∈[2.0, 3.0] N；最不利族下四角最大 6 N≤6，前沿 W(1+r)=12 无余量。舍掉的是纯中位宽度：r=0 时可到 12 N；取 r=0.5 换得 ±0.5 托位且 W=8 N 恰在前沿。"
+    },
+    {
+      "result_id": "589ff5f0b07f42c0817a2159f0e3f109",
+      "status": "retake",
+      "revision": 1,
+      "note": "底托对照图 D 实拍码15（1.50 N，区间1.45–1.55）与 A 饱和码20（≥2.0 N）经力矩平衡要求 f_D=f_A≥2 N 相冲突；各点单独可读数但无共同底托分担力，按规则不签，退回补拍/核对。"
+    },
+    {
+      "result_id": "2b83d4f35ffc4ae7a7577028997c8a8f",
+      "status": "verified",
+      "revision": 1,
+      "note": "FB-10 全四脚码37/27/41/51：实读 W=7.6 N（相容区间7.4–7.8），x=+0.368（区间0.333–0.405），全部相容 (W,x) 均在卡内（W≤8、|x|≤0.5）；反推底托 (2.5,1.5,1.5,2.5) 落在原族内，确认。"
+    },
+    {
+      "result_id": "0ee853f7d0824b0faa0b5bd0b3006e9a",
+      "status": "retake",
+      "revision": 1,
+      "note": "FB-11 码31/21/47/57：W=7.6 N 但 x=+0.684（相容0.641–0.730），全部在卡窗 +0.5 之外；各脚实读最高5.75 N 未超6，但横位由左右受力差与同一 W 推出，仍判退回（试件位置超牌）。"
+    },
+    {
+      "result_id": "b554aec8d6014244b518bea722be4ba4",
+      "status": "note",
+      "revision": 1,
+      "note": "FB-12 自带罩版 C/D 缺证：仅左对可读，得 W(1-x)∈[4.6,5.0]，既有卡内可能态（x=-0.5,W≈3.07）也有越界态（x=+0.5,W=10）；按缺证规则待补。同一试件的无罩 FB-10 已确认。"
+    },
+    {
+      "result_id": "f31ec63c64894905bdcb6f19943e4436",
+      "status": "retake",
+      "revision": 1,
+      "note": "FB-13 码27/17/41/51：W=5.6 N（5.4–5.8）较轻，但 x=+0.857（0.793–0.926）远超 ±0.5；四脚读数均未超上限仍须退回——判定依据是左右差推出的横位对卡范围。"
+    }
+  ]
+}

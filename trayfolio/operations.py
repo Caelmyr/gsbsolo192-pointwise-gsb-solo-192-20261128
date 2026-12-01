@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from . import colour, colour_change, cover, contours, inlets, lineaments, tray_receipt, tray_stock, mosaic, patch_grid, native_check, objects, optical_quality, quality, reflectance, registration, render, routes, scale, texture, transects
+from . import colour, colour_change, cover, contours, inlets, lineaments, tray_receipt, tray_stock, mosaic, patch_grid, native_check, objects, optical_quality, quality, reflectance, registration, render, routes, scale, texture, transects, footload
 from .store import hash_data, json_text
 from .values import InputError, mapping, record_id, sequence
 
@@ -37,6 +37,10 @@ TOOLS = OrderedDict([
                               {"witness_green_gap":60}, "selection", "original marks")),
     ("contact-row", Operation("Native lid contact row", "Tray tests", 1, 1, "line", tray_receipt.native_contact_row,
                               {}, "selection", "detector code")),
+    ("foot-card", Operation("Four-foot load card signing", "Tray tests", 1, 1, "none", footload.base_load_card,
+                           footload.CARD_DEFAULTS, "selection", "N / normalized x")),
+    ("foot-recheck", Operation("Batch four-foot load recheck", "Tray tests", 1, 1, "none", footload.batch_recheck,
+                                {}, "selection", "N / normalized x")),
     ("paper-spots", Operation("Native tray stock marks", "Tray stock", 1, 1, "polygon", tray_stock.paper_spots,
                                {"dark_floor":.23,"minimum_pixels":6}, "selection", "linear light")),
     ("paper-ledger", Operation("Tray stock ledger", "Tray stock", 1, 1, "line", tray_stock.paper_ledger,

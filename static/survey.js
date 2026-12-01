@@ -17,6 +17,13 @@ const labels = {
   footprint_px:"Search footprint (px)", minimum_pixels:"Minimum pixels", reference_area_mm2:"Known area (mm²)",
   magenta_floor:"Copper tone colour cue", cyan_floor:"Cyan contrast", threshold_margin:"Cue ambiguity",
   minimum_clearance_mm:"Minimum image margin (mm)", maximum_blue_trace_cue:"Maximum blue trace cue",
+  origin_a_x:"Origin A column · left-front", origin_a_y:"Origin A row · left-front",
+  origin_b_x:"Origin B column · left-back", origin_b_y:"Origin B row · left-back",
+  origin_c_x:"Origin C column · right-front", origin_c_y:"Origin C row · right-front",
+  origin_d_x:"Origin D column · right-back", origin_d_y:"Origin D row · right-back",
+  code_step_n:"Grey code force step (N/code)", code_tolerance_n:"Code centre tolerance (N)",
+  base_weight_n:"Base tray weight (N)", base_leg_cap_n:"Base per-leg cap (N)",
+  total_leg_cap_n:"Total per-leg cap (N)", sign_half_width:"Signed lateral half-width (x)",
 };
 const palettes = {
   relief:"linear-gradient(90deg,#1a2632,#315856,#769071,#d2bd83,#fcf0ca)",
@@ -288,6 +295,8 @@ function updateFields() {
     "tray-ledger":"Mark the original tray with named slots and its measured route polylines.",
     "lid-receipt":"Open the separately captured lid impression and select the saved tray layout.",
     "contact-row":"Mark both ends of a native lid contact row.",
+    "foot-card":"Read the four registered foot codes, joint-check the base shares and sign the constant load card.",
+    "foot-recheck":"Open the new four-foot impression and select the saved load card; W and x are derived from the side force sums.",
     "paper-ledger":"Mark two corners of the original coating patch.",
     "paper-repeat":"Choose a saved paper patch or mark another area.",
   }[operation()] || instructions[tool.drawing];
@@ -355,6 +364,10 @@ const savedInput = {
     readout:guide => guide.worksheet_label + " · " + guide.all_observed_route_records.length + " routes"},
   "paper-repeat": {source:"paper-ledger", parameter:"paper_finding", label:"Saved tray stock",
     readout:guide => guide.bounds_xyxy.join(", ")},
+  "foot-recheck": {source:"foot-card", parameter:"load_card", idParameter:"card_result_id",
+    label:"Saved four-foot load card", placeholder:"Choose the signed load card",
+    readout:guide => "Wmax " + guide.card.max_net_load_n + " N · x ±" + guide.card.lateral_half_width
+      + " · base " + (guide.base.family.joint_feasible ? "family " + JSON.stringify(guide.base.family.a_range_n) : "conflict")},
 };
 
 function updateSavedOriginalField() {
@@ -366,7 +379,8 @@ function updateSavedOriginalField() {
   const select = element("saved-original");
   const previous = select.value;
   const available = state.results.filter(item => item.operation === config.source && item.report.guidance);
-  select.replaceChildren(option("", config.pairOriginal ? "Choose a saved ledger" : "Use the current outline"), ...available.map(item =>
+  const placeholder = config.placeholder || (config.pairOriginal ? "Choose a saved ledger" : "Use the current outline");
+  select.replaceChildren(option("", placeholder), ...available.map(item =>
     option(item.id, item.report.captures[0].name + " · " + config.readout(item.report.guidance))
   ));
   if (available.some(item => item.id === previous)) select.value = previous;
@@ -386,6 +400,7 @@ function useSavedOriginal(params) {
     throw new Error("Choose a repeat on the same detector grid, pixel spacing and orientation.");
   }
   params[config.parameter] = guide;
+  if (config.idParameter) params[config.idParameter] = id;
   return source.id;
 }
 
