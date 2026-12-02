@@ -1,0 +1,255 @@
+{
+  "task": "gsb_solo_192_20",
+  "survey_workspace_id": "3e7e207606ea404084e3015bf7755bfc",
+  "captures": {
+    "A": "e786188ee422440487115e5bd1fe3066",
+    "B": "de7742cf08224eeca7bcad1994f5be64",
+    "C": "d36498dd45cf481c818c32bb9cf1afbf"
+  },
+  "saved_sheet_result_id": "bd07e173b66843fb8444b330bf38c2c7",
+  "saved_sheet_params": {
+    "blend": "interior",
+    "feather_px": 10,
+    "max_conflict": 0.12,
+    "min_support": 0.98,
+    "sheet_role": "gsb_solo_192_20 canonical mosaicking sheet; tiles are band-centre trial only",
+    "tiles": [
+      {
+        "confidence": 1.0,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "confidence": 1.0,
+        "x": 11,
+        "y": 0
+      },
+      {
+        "confidence": 1.0,
+        "x": 32,
+        "y": 0
+      }
+    ]
+  },
+  "saved_sheet_report_statistics": {
+    "assembled_pixels": 12096,
+    "conflicting_pixels": 1441,
+    "measured_pixels": 11611,
+    "shared_pixels": 8731,
+    "tiles": 3,
+    "unmeasured_pixels": 485
+  },
+  "saved_sheet_seam_statistics_at_center_trial": [
+    {
+      "first_tile": 1,
+      "median_difference": 0.004,
+      "p90_abs_difference": 0.165,
+      "paired_pixels": 7915,
+      "second_tile": 2
+    },
+    {
+      "first_tile": 1,
+      "median_difference": -0.014,
+      "p90_abs_difference": 0.039,
+      "paired_pixels": 6060,
+      "second_tile": 3
+    },
+    {
+      "first_tile": 2,
+      "median_difference": -0.023,
+      "p90_abs_difference": 0.16,
+      "paired_pixels": 6636,
+      "second_tile": 3
+    }
+  ],
+  "possible_group": {
+    "origin_A": 0,
+    "origin_B_domain": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "origin_C_domain": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "cardinality": 63,
+    "note": "Full integer band product is the stored whole group; no rule-qualified color-matched cross-frame pair is furnished for any seam in the phase-1 brief, so no subset may be claimed as fixed."
+  },
+  "fiducials": {
+    "left_AB": {
+      "A_mark": {
+        "frame_col": 14,
+        "row": 42,
+        "rgb": [
+          199,
+          86,
+          45
+        ],
+        "ruler_x": 14
+      },
+      "B_mark": {
+        "frame_col": 8,
+        "row": 42,
+        "rgb": [
+          54,
+          159,
+          171
+        ],
+        "ruler_x_by_b": {
+          "8": 16,
+          "9": 17,
+          "10": 18,
+          "11": 19,
+          "12": 20,
+          "13": 21,
+          "14": 22
+        }
+      },
+      "same_frame_gap_by_b": {
+        "8": 2,
+        "9": 3,
+        "10": 4,
+        "11": 5,
+        "12": 6,
+        "13": 7,
+        "14": 8
+      },
+      "codes_match_within_seam": false,
+      "naive_rule_implies_b": 6,
+      "naive_in_band": false
+    },
+    "right_AC": {
+      "A_mark": {
+        "frame_col": 90,
+        "row": 42,
+        "rgb": [
+          69,
+          135,
+          74
+        ],
+        "ruler_x": 90
+      },
+      "C_mark": {
+        "frame_col": 54,
+        "row": 42,
+        "rgb": [
+          161,
+          76,
+          173
+        ],
+        "ruler_x_by_c": {
+          "28": 82,
+          "29": 83,
+          "30": 84,
+          "31": 85,
+          "32": 86,
+          "33": 87,
+          "34": 88,
+          "35": 89,
+          "36": 90
+        }
+      },
+      "same_frame_gap_by_c": {
+        "28": 8,
+        "29": 7,
+        "30": 6,
+        "31": 5,
+        "32": 4,
+        "33": 3,
+        "34": 2,
+        "35": 1,
+        "36": 0
+      },
+      "codes_match_within_seam": false,
+      "naive_rule_implies_c": 36,
+      "naive_in_band": true,
+      "degenerate_at_c36": true
+    }
+  },
+  "window_check": {
+    "width_columns": 18,
+    "set_start_domain": [
+      1,
+      94
+    ],
+    "actual_start_slack": 1,
+    "one_window_covers_both_seams": false,
+    "union_envelope_columns": [
+      14,
+      90
+    ],
+    "union_span_columns": 77,
+    "left_guaranteed_set_starts": [
+      6,
+      13
+    ],
+    "left_optimal_starts": [
+      9,
+      10
+    ],
+    "right_guaranteed_set_starts": [
+      74,
+      81
+    ],
+    "right_optimal_starts": [
+      77,
+      78
+    ]
+  },
+  "dispatch": {
+    "seam": "left_AB",
+    "set_start_s": 10,
+    "actual_starts": [
+      9,
+      10,
+      11
+    ],
+    "actual_windows": {
+      "9": [
+        9,
+        26
+      ],
+      "10": [
+        10,
+        27
+      ],
+      "11": [
+        11,
+        28
+      ]
+    },
+    "guaranteed_contains_envelope": [
+      14,
+      22
+    ],
+    "worst_case_clearance_columns": 3,
+    "purpose": "Capture both left-seam unique fiducials (orange A(14,42) and teal B(8,42)) in the single permitted narrow re-photo.",
+    "still_lacks_independent_evidence": [
+      "right_AC",
+      "third_BC_depends_on_b_and_c"
+    ]
+  },
+  "phase2_protocol": {
+    "reopen": "TrayFolio survey 3e7e207606ea404084e3015bf7755bfc -> Saved findings -> bd07e173b66843fb8444b330bf38c2c7 (Adjacent fragment overlap)",
+    "upload": "the new 18-column narrow photo AND its own support mask as a new capture; select it for the follow-up measurement",
+    "acceptance": "both marks must come from the SAME new photo; colours must verify as (199,86,45) and (54,159,171) for the dispatched left seam",
+    "inverse_left": "dL = measured same-frame column gap = b - 6  =>  b = dL + 6; require dL in 2..8",
+    "intersection": "intersect recovered b with stored 63-group; only a common arrangement permits Verify of the dispatched left seam",
+    "abort": "either mark missing -> 待补; wrong colour or measured distance exhausting the group -> 退",
+    "do_not_sign": "c (right AC) and the BC seam stay multi-valued and must not be signed as fixed"
+  },
+  "sweep_trials": 63,
+  "sweep_file": "/tmp/gsb192_work/overlap_sweep.json"
+}
